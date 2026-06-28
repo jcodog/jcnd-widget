@@ -1,0 +1,58 @@
+name = "jconet-ltd-developers-widget"
+main = "src/index.ts"
+compatibility_date = "2026-06-28"
+
+# Create this with:
+# wrangler kv namespace create KV
+#
+# Then replace this ID with the value Wrangler prints.
+kv_namespaces = [
+  { binding = "KV", id = "72b59b68663440edb76261b05edfdee9" }
+]
+
+[observability]
+enabled = false
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+persist = true
+invocation_logs = true
+
+[observability.traces]
+enabled = true
+persist = true
+head_sampling_rate = 1
+
+[vars]
+DISCORD_API_BASE = "https://discord.com/api/v10"
+DISCORD_WIDGET_API_BASE = "https://discord.com/api/v9"
+
+# The guide recommends identityId 0.
+DISCORD_WIDGET_IDENTITY_ID = "0"
+
+# This appears as the profile username value in the widget payload.
+WIDGET_USERNAME = "Cleo Development"
+
+# OAuth redirect URL must EXACTLY match one of the Redirects in the Discord Developer Portal.
+# Local example:
+# DISCORD_OAUTH_REDIRECT_URI = "http://localhost:8787/oauth/callback"
+#
+# Production example:
+# DISCORD_OAUTH_REDIRECT_URI = "https://jconet-ltd-developers-widget.jconet.workers.dev/oauth/callback"
+
+LINEAR_PROJECT_NAME = "Cleo V3"
+
+# This is the Cleo project UUID from your current Linear project.
+LINEAR_PROJECT_ID = "0c2971f8-f5a8-435f-872d-d216d0af4102"
+
+# Keep Linear calls cached briefly so repeated refreshes do not spam the API.
+LINEAR_PROGRESS_CACHE_SECONDS = "300"
+
+# The asset (image) to use for this project
+LINEAR_PROJECT_ASSET = "https://cdn.cleoai.cloud/cleo-logo.png"
+
+# Comma-separated dynamic field names you want omitted from the PATCH body.
+# Leave empty unless your widget schema does not define some of these fields.
+DISABLED_WIDGET_FIELDS = ""
